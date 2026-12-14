@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0
+rootdir: /mnt/c/Users/Dell/Documents/чанарын баталгаа ба туршилт/lab13-shine
+configfile: pyproject.toml
+plugins: cov-7.1.0, platformdirs-4.14.10, hypothesis-6.170.36
+collected 97 items
+
+tests_ai1/test_calc.py ................................................. [ 50%]
+...................................F......F.F...                         [100%]
+
+=================================== FAILURES ===================================
+___________________ test_total_score_invalid[lab-above-max] ____________________
+tests_ai1/test_calc.py:289: in test_total_score_invalid
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_______________ test_total_score_invalid[lab-50-total-over-100] ________________
+tests_ai1/test_calc.py:289: in test_total_score_invalid
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________________ test_total_score_invalid[lab-max-plus-0.01] __________________
+tests_ai1/test_calc.py:289: in test_total_score_invalid
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+=========================== short test summary info ============================
+FAILED tests_ai1/test_calc.py::test_total_score_invalid[lab-above-max] - Fail...
+FAILED tests_ai1/test_calc.py::test_total_score_invalid[lab-50-total-over-100]
+FAILED tests_ai1/test_calc.py::test_total_score_invalid[lab-max-plus-0.01] - ...
+========================= 3 failed, 94 passed in 0.50s =========================

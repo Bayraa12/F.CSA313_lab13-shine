@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0
+rootdir: /mnt/c/Users/Dell/Documents/чанарын баталгаа ба туршилт/lab13-shine
+configfile: pyproject.toml
+plugins: cov-7.1.0, platformdirs-4.14.10, hypothesis-6.170.36
+collected 127 items
+
+tests_ai2/test_calc.py ................................................. [ 38%]
+.............................................................F....F...FF [ 95%]
+F.....                                                                   [100%]
+
+=================================== FAILURES ===================================
+_________ test_total_score_above_upper_limit_by_001_raises[lab=40.01] __________
+tests_ai2/test_calc.py:238: in test_total_score_above_upper_limit_by_001_raises
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________ test_total_score_above_upper_limit_by_1_raises[lab=41] ____________
+tests_ai2/test_calc.py:246: in test_total_score_above_upper_limit_by_1_raises
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________________ test_total_score_lab_above_40_raises[lab=41] _________________
+tests_ai2/test_calc.py:256: in test_total_score_lab_above_40_raises
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________________ test_total_score_lab_above_40_raises[lab=45] _________________
+tests_ai2/test_calc.py:256: in test_total_score_lab_above_40_raises
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________________ test_total_score_lab_above_40_raises[lab=50] _________________
+tests_ai2/test_calc.py:256: in test_total_score_lab_above_40_raises
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+=========================== short test summary info ============================
+FAILED tests_ai2/test_calc.py::test_total_score_above_upper_limit_by_001_raises[lab=40.01]
+FAILED tests_ai2/test_calc.py::test_total_score_above_upper_limit_by_1_raises[lab=41]
+FAILED tests_ai2/test_calc.py::test_total_score_lab_above_40_raises[lab=41]
+FAILED tests_ai2/test_calc.py::test_total_score_lab_above_40_raises[lab=45]
+FAILED tests_ai2/test_calc.py::test_total_score_lab_above_40_raises[lab=50]
+======================== 5 failed, 122 passed in 0.73s =========================

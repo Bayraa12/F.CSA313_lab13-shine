@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0
+rootdir: /mnt/c/Users/Dell/Documents/чанарын баталгаа ба туршилт/lab13-shine
+configfile: pyproject.toml
+plugins: cov-7.1.0, platformdirs-4.14.10, hypothesis-6.170.36
+collected 127 items
+
+tests_ai2/test_calc.py ................................................. [ 38%]
+.............................................................x....x...xx [ 95%]
+x.....                                                                   [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai2-after.json
+=========================== short test summary info ============================
+XFAIL tests_ai2/test_calc.py::test_total_score_above_upper_limit_by_001_raises[lab=40.01] - total_score нь 40-өөс их лабораторийн оноонд ValueError өгөхгүй байна
+XFAIL tests_ai2/test_calc.py::test_total_score_above_upper_limit_by_1_raises[lab=41] - total_score нь 40-өөс их лабораторийн оноонд ValueError өгөхгүй байна
+XFAIL tests_ai2/test_calc.py::test_total_score_lab_above_40_raises[lab=41] - total_score нь 40-өөс их лабораторийн оноонд ValueError өгөхгүй байна
+XFAIL tests_ai2/test_calc.py::test_total_score_lab_above_40_raises[lab=45] - total_score нь 40-өөс их лабораторийн оноонд ValueError өгөхгүй байна
+XFAIL tests_ai2/test_calc.py::test_total_score_lab_above_40_raises[lab=50] - total_score нь 40-өөс их лабораторийн оноонд ValueError өгөхгүй байна
+======================== 122 passed, 5 xfailed in 0.89s ========================

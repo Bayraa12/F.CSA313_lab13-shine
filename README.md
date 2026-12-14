@@ -115,3 +115,41 @@ python covpct.py results/cov-hypothesis.json 2>&1 | tee results/covpct-hypothesi
 ```
 
 Эцсийн гүйлтэд **14 тохиолдол давж, 1 нь `xfailed`** гарсан. Мөрийн хамралт **36/39 (92.3%)**, салааны хамралт **27/30 (90.0%)** байв. [Pytest-ийн бүтэн лог](results/pytest-hypothesis.txt) · [Хамралтын JSON](results/cov-hypothesis.json) · [Хувь тооцсон гаралт](results/covpct-hypothesis.txt)
+
+## C. LLM — GPT‑6.2 ба Claude Sonnet 5.5
+
+Вэбийн GPT‑6.2 (AI 1) болон Claude Sonnet 5.5 (AI 2) тус бүрд docstring-тэй `calc.py` болон ижил эхний prompt өгсөн. Загварын нэр, огноо, эхний болон давталтын prompt-ыг хадгалсан. [GPT‑6.2-ын prompt](prompts/ai1.md) · [Claude Sonnet 5.5-ын prompt](prompts/ai2.md)
+
+### Анхны гүйлт ба засварын бүртгэл
+
+GPT‑6.2-ын эхний багцад **85 тест давж, 2 унасан**. Claude-ийн эхний багцад **103 тест давж, 2 унасан**. Хоёул 39/39 мөр, 30/30 салаа хамарсан. Дөрвөн уналт нь `total_score` лабораторийн оноо 40-өөс их үед `ValueError` өгөх ёстой гэсэн нэг шаардлагыг илрүүлсэн. [GPT-ийн анхны лог](results/pytest-ai1-initial.txt) · [Claude-ийн анхны лог](results/pytest-ai2-initial.txt)
+
+| Үе ба багц | Тест, алдааны мөр | Алдаа хаана байсан | Авсан арга хэмжээ |
+| --- | --- | --- | --- |
+| Анхны GPT‑6.2 | `test_total_score_invalid[lab-above-max]`, `[lab-50-total-over-100]`, 222-р мөр | `calc.py` 41 ба 50 утгад `ValueError` өгөөгүй | Хоёр шалгалтыг `xfail(strict=True)`-ээр хадгалсан. |
+| Анхны Claude | `test_total_score_above_upper_limit_raises[lab-0-40]` ба `test_total_score_lab_above_40_raises`, 196, 203-р мөр | `calc.py` 40.01 ба 41 утгад `ValueError` өгөөгүй | Унасан параметр болон доголдлын тестийг `xfail(strict=True)` гэж тэмдэглэсэн. |
+| Давталтын GPT‑6.2 | `test_total_score_invalid` дэх `lab-above-max`, `lab-50-total-over-100`, `lab-max-plus-0.01`, 289-р мөр | `calc.py` 41, 50, 40.01 утгыг хүлээж авсан | Гурван параметрт `xfail(strict=True)` тавьсан. |
+| Давталтын Claude | `test_total_score_just_below_upper_limit_sum`-ийн `parametrize`. Хоёр нэр, гурван утга гэж pytest цуглуулах үед мэдэгдсэн. | AI-ийн үүсгэсэн тестэд `expected` нэр орхигдсон | Декораторыг `"name, value, expected"` болгож зассан. |
+| Давталтын Claude, параметр зассаны дараа | `test_total_score_above_upper_limit_by_001_raises`, `test_total_score_above_upper_limit_by_1_raises`, `test_total_score_lab_above_40_raises`, 238, 246, 256-р мөр | `calc.py` 40.01, 41 болон бусад онооны дээд утгатай 41, 45, 50-д `ValueError` өгөөгүй | Таван тохиолдлыг `xfail(strict=True)`-ээр хадгалсан. |
+
+Бусад бүрэлдэхүүнийг дээд утгад өгөхөд `lab=41`, `45`, `50` нь 101, 105, 110 буцаасан. `xfail`-ийг зөвхөн тохирох `ValueError` гараагүй уналтад хязгаарласан. [Давталтын түүхий GPT лог](results/pytest-ai1-iteration-raw.txt) · [Claude-ийн цуглуулалтын алдаа](results/pytest-ai2-iteration-raw.txt) · [Claude-ийн засварын дараах улаан гүйлт](results/pytest-ai2-iteration-fixed.txt) · [Дуудлагын бодит гаралт](results/ai-iteration-counterexamples.txt)
+
+### Хамралтад тулгуурласан давталт
+
+Дутуу мөр, салаа байгаагүй тул бодит 100.0%-ийн хэмжилтийг хоёр AI тус бүрд нь өгч, дээд хязгаарын өмнөх болон дараах утгын шалгалтыг сайжруулахыг хүссэн. GPT таван бүрэлдэхүүнд заагийн хоёр талын нийт арван тохиолдол нэмсэн. Claude давталтад байсан оролтуудыг тусдаа pytest тохиолдол болгож, дээд хязгаараас ялимгүй бага утгын нийлбэрийг шалгасан.
+
+| Загвар | Давталтын өмнө | Давталтын дараа | Мөрийн хамралт | Салааны хамралт |
+| --- | ---: | ---: | ---: | ---: |
+| GPT‑6.2 | 85 давсан, 2 xfailed | 94 давсан, 3 xfailed | 39/39 (100.0%) → 39/39 (100.0%) | 30/30 (100.0%) → 30/30 (100.0%) |
+| Claude Sonnet 5.5 | 103 давсан, 2 xfailed | 122 давсан, 5 xfailed | 39/39 (100.0%) → 39/39 (100.0%) | 30/30 (100.0%) → 30/30 (100.0%) |
+
+Мөр, салааны хамралтын өөрчлөлт хоёуланд нь 0 нэгж. Давталтаар заагийн нэмэлт тохиолдлууд шалгагдсан бөгөөд хоёр багцыг хамтад нь ажиллуулахад **216 тест давж, 8 xfailed** гарсан. [GPT-ийн өмнөх JSON](results/cov-ai1-before.json) · [GPT-ийн дараах JSON](results/cov-ai1-after.json) · [Claude-ийн өмнөх JSON](results/cov-ai2-before.json) · [Claude-ийн дараах JSON](results/cov-ai2-after.json) · [Хамтарсан гүйлт](results/pytest-ai-combined.txt)
+
+```bash
+source ~/.venvs/fcsa313-lab13-shine/bin/activate
+set -o pipefail
+pytest tests_ai1 -rx --cov=calc --cov-branch --cov-report=term-missing --cov-report=json:results/cov-ai1-after.json 2>&1 | tee results/pytest-ai1-after.txt
+pytest tests_ai2 -rx --cov=calc --cov-branch --cov-report=term-missing --cov-report=json:results/cov-ai2-after.json 2>&1 | tee results/pytest-ai2-after.txt
+python covpct.py results/cov-ai1-after.json
+python covpct.py results/cov-ai2-after.json
+```

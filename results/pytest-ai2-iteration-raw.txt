@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0
+rootdir: /mnt/c/Users/Dell/Documents/чанарын баталгаа ба туршилт/lab13-shine
+configfile: pyproject.toml
+plugins: cov-7.1.0, platformdirs-4.14.10, hypothesis-6.170.36
+collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests_ai2/test_calc.py ____________________
+tests_ai2/test_calc.py::test_total_score_just_below_upper_limit_sum: in "parametrize" the number of names (2):
+  ['name', 'value']
+must be equal to the number of values (3):
+  ('att', 9.99, 54.99)
+=========================== short test summary info ============================
+ERROR tests_ai2/test_calc.py - Failed: tests_ai2/test_calc.py::test_total_sco...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.23s ===============================
