@@ -1,0 +1,79 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0
+rootdir: /mnt/c/Users/Dell/Documents/чанарын баталгаа ба туршилт/lab13-shine
+configfile: pyproject.toml
+plugins: cov-7.1.0, platformdirs-4.14.10, hypothesis-6.170.36
+collected 15 items
+
+tests_hypothesis/test_properties.py ........F......                      [100%]
+
+=================================== FAILURES ===================================
+__________ test_total_score_rejects_one_invalid_component[lab-above] ___________
+
+component = 'lab', side = 'above'
+
+    @pytest.mark.parametrize(
+>       ("component", "side"),
+                   ^^^^^^^^^^^^
+        [
+            ("att", "below"),
+            ("att", "above"),
+            ("lab", "below"),
+            ("lab", "above"),
+            ("quiz1", "below"),
+            ("quiz1", "above"),
+            ("quiz2", "below"),
+            ("quiz2", "above"),
+            ("exam", "below"),
+            ("exam", "above"),
+        ],
+    )
+
+tests_hypothesis/test_properties.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+component = 'lab', side = 'above'
+scores = {'att': 0, 'exam': 0, 'lab': 0, 'quiz1': 0, ...}, distance = 1
+
+    @pytest.mark.parametrize(
+        ("component", "side"),
+        [
+            ("att", "below"),
+            ("att", "above"),
+            ("lab", "below"),
+            ("lab", "above"),
+            ("quiz1", "below"),
+            ("quiz1", "above"),
+            ("quiz2", "below"),
+            ("quiz2", "above"),
+            ("exam", "below"),
+            ("exam", "above"),
+        ],
+    )
+    @given(scores=valid_components, distance=st.integers(min_value=1, max_value=20))
+    def test_total_score_rejects_one_invalid_component(component, side, scores, distance):
+        invalid_score = -distance if side == "below" else SCORE_LIMITS[component] + distance
+        invalid_scores = {**scores, component: invalid_score}
+    
+>       with pytest.raises(ValueError):
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: test_total_score_rejects_one_invalid_component(
+E           component='lab',
+E           side='above',
+E           scores={'att': 0,
+E               'lab': 0,
+E               'quiz1': 0,
+E               'quiz2': 0,
+E               'exam': 0},  # or any other generated value
+E           distance=1,
+E       )
+E       Explanation:
+E           These lines were always and only run by failing test cases:
+E               /mnt/c/Users/Dell/Documents/чанарын баталгаа ба туршилт/lab13-shine/calc.py:64
+
+tests_hypothesis/test_properties.py:70: Failed
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-14--fe699f67.patch` to add failing test cases to your code.
+=========================== short test summary info ============================
+FAILED tests_hypothesis/test_properties.py::test_total_score_rejects_one_invalid_component[lab-above]
+========================= 1 failed, 14 passed in 2.00s =========================
