@@ -1,0 +1,20 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_total_score_rejects_one_invalid_component[lab-above] ___________
+tests_hypothesis/test_properties.py:51: in test_total_score_rejects_one_invalid_component
+    ("component", "side"),
+               ^^^^^^^^^^^^
+/home/ell/.venvs/fcsa313-lab13-shine/lib/python3.12/site-packages/hypothesis/core.py:1752: in _raise_to_user
+    raise the_error_hypothesis_found
+tests_hypothesis/test_properties.py:79: in test_total_score_rejects_one_invalid_component
+    with pytest.raises(ValueError):
+E   Failed: DID NOT RAISE <class 'ValueError'>
+E   Failing explicit example: test_total_score_rejects_one_invalid_component(
+E       component='lab',
+E       side='above',
+E       scores={'att': 0, 'lab': 0, 'quiz1': 0, 'quiz2': 0, 'exam': 0},
+E       distance=1,
+E   )
+=========================== short test summary info ============================
+FAILED tests_hypothesis/test_properties.py::test_total_score_rejects_one_invalid_component[lab-above]
+1 failed in 0.25s

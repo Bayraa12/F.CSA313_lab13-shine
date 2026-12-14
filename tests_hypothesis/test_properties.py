@@ -1,5 +1,5 @@
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import example, given, strategies as st
 
 import calc
 
@@ -53,7 +53,15 @@ def test_total_score_stays_in_range_for_valid_components(scores):
         ("att", "below"),
         ("att", "above"),
         ("lab", "below"),
-        ("lab", "above"),
+        pytest.param(
+            "lab",
+            "above",
+            marks=pytest.mark.xfail(
+                strict=True,
+                raises=pytest.fail.Exception,
+                reason="total_score нь 40-өөс их лабораторийн оноонд ValueError өгөхгүй байна",
+            ),
+        ),
         ("quiz1", "below"),
         ("quiz1", "above"),
         ("quiz2", "below"),
@@ -63,6 +71,7 @@ def test_total_score_stays_in_range_for_valid_components(scores):
     ],
 )
 @given(scores=valid_components, distance=st.integers(min_value=1, max_value=20))
+@example(scores={"att": 0, "lab": 0, "quiz1": 0, "quiz2": 0, "exam": 0}, distance=1)
 def test_total_score_rejects_one_invalid_component(component, side, scores, distance):
     invalid_score = -distance if side == "below" else SCORE_LIMITS[component] + distance
     invalid_scores = {**scores, component: invalid_score}

@@ -100,3 +100,18 @@ Failing test case: test_total_score_rejects_one_invalid_component(
 ```
 
 Тест `distance=1`-ийг лабораторийн дээд хязгаар 40 дээр нэмж, `total_score(0, 41, 0, 0, 0)` гэж дуудсан. Спецификациар `ValueError` гарах ёстой. Уг дуудлагыг WSL дээр тусад нь ажиллуулахад 41 буцаасан. Эх кодын шалгалт дээд хязгаарыг 50 гэж хэрэглэснээр 41 оноог хүлээн авч байна. [Дуудлагын бодит гаралт](results/hypothesis-counterexample.txt)
+
+### B2. Сөрөг жишээг тогтоосон нь
+
+B1-д багасгасан жишээг `@example`-д хүчинтэй суурь оноонуудыг 0, хязгаараас хэтрэх зайг 1 гэж тогтоон хадгалсан. Лабораторийн дээд заагийн тохиолдолд энэ жишээ `lab=41` болж ажиллана. `xfail(strict=True)` тэмдэглэгээг зөвхөн `lab-above` тохиолдолд тавьсан. Код засагдаж уг шалгалт давбал pytest `XPASS`-ыг алдаа гэж үзнэ.
+
+`--runxfail`-ээр уг тохиолдлыг тусад нь ажиллуулахад Hypothesis `Failing explicit example` гэж хэвлэж, хадгалсан жишээ `ValueError` гараагүйг шууд илрүүлсэн. [Тогтмол жишээний лог](results/hypothesis-explicit-example.txt)
+
+```bash
+source ~/.venvs/fcsa313-lab13-shine/bin/activate
+set -o pipefail
+pytest tests_hypothesis -rx --cov=calc --cov-branch --cov-report=term-missing --cov-report=json:results/cov-hypothesis.json 2>&1 | tee results/pytest-hypothesis.txt
+python covpct.py results/cov-hypothesis.json 2>&1 | tee results/covpct-hypothesis.txt
+```
+
+Эцсийн гүйлтэд **14 тохиолдол давж, 1 нь `xfailed`** гарсан. Мөрийн хамралт **36/39 (92.3%)**, салааны хамралт **27/30 (90.0%)** байв. [Pytest-ийн бүтэн лог](results/pytest-hypothesis.txt) · [Хамралтын JSON](results/cov-hypothesis.json) · [Хувь тооцсон гаралт](results/covpct-hypothesis.txt)
