@@ -1,0 +1,20 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+____________________________________ test_7 ____________________________________
+tests_pynguin/test_calc.py:84: in test_7
+    calc_.total_score(
+calc.py:62: in total_score
+    if lab < 0 or lab > 50:
+       ^^^^^^^
+E   TypeError: '<' not supported between instances of 'str' and 'int'
+___________________________________ test_11 ____________________________________
+tests_pynguin/test_calc.py:124: in test_11
+    calc_.gpa(scores=var_94)
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+=========================== short test summary info ============================
+FAILED tests_pynguin/test_calc.py::test_7 - TypeError: '<' not supported betw...
+FAILED tests_pynguin/test_calc.py::test_11 - TypeError: 'function' object is ...
+2 failed in 0.32s
